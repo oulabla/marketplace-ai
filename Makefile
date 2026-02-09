@@ -28,4 +28,5 @@ buf-update:
 # Generate code from Protobuf definitions in api folder
 .PHONY: generate
 generate:
+	rm -rf gen/swagger
 	buf generate --template buf.gen.yaml

@@ -1,0 +1,6 @@
+# openapi-config.yaml
+swagger:
+  info:
+    title: "Marketplace API"
+    version: "1.0.0"
+    description: "Public gRPC/HTTP API"
