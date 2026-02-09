@@ -1,0 +1,17 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Go: Run Server",
+            "type": "go",
+            "request": "launch",
+            "mode": "auto",
+            "cwd": "${workspaceFolder}",
+            "program": "${workspaceFolder}/cmd/marketplace-ai",
+            "env": {
+                "ENV": "development"
+            },
+            "args": []
+        }
+    ]
+}

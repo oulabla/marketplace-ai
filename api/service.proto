@@ -1,0 +1,96 @@
+syntax = "proto3";
+
+package v1;
+
+option go_package = "github.com/oulabla/marketplace-ai/api/v1;v1";
+
+import "google/api/annotations.proto";
+import "google/protobuf/timestamp.proto";
+import "protoc-gen-openapiv2/options/annotations.proto";
+
+// -----------------------------------------------------------------------------
+// User Service
+// -----------------------------------------------------------------------------
+
+service UserService {
+  // Получить информацию о текущем пользователе
+  rpc GetCurrentUser (GetCurrentUserRequest) returns (User) {
+    option (google.api.http) = {
+      get: "/v1/users/me"
+    };
+    option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
+      summary: "Get current authenticated user"
+      description: "Returns profile of the currently authenticated user"
+      tags: "user" "profile"
+    };
+  }
+
+  // Создать нового пользователя (регистрация)
+  rpc CreateUser (CreateUserRequest) returns (CreateUserResponse) {
+    option (google.api.http) = {
+      post: "/v1/users"
+      body: "*"
+    };
+    option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
+      summary: "Register new user"
+      tags: "auth" "user"
+    };
+  }
+
+  // Обновить профиль
+  rpc UpdateUser (UpdateUserRequest) returns (User) {
+    option (google.api.http) = {
+      put: "/v1/users/{id}"
+      body: "*"
+    };
+  }
+
+  // Удалить аккаунт
+  rpc DeleteUser (DeleteUserRequest) returns (DeleteUserResponse) {
+    option (google.api.http) = {
+      delete: "/v1/users/{id}"
+    };
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Messages
+// -----------------------------------------------------------------------------
+
+message User {
+  string id          = 1;
+  string email       = 2;
+  string username    = 3;
+  string display_name = 4;
+  google.protobuf.Timestamp created_at = 5;
+  google.protobuf.Timestamp updated_at = 6;
+  bool is_active     = 7 [(grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = { example: "\"true\"" }];
+}
+
+message GetCurrentUserRequest {}
+
+message CreateUserRequest {
+  string email       = 1;
+  string password    = 2;
+  string username    = 3;
+  string display_name = 4;
+}
+
+message CreateUserResponse {
+  User user = 1;
+  string access_token  = 2;
+  string refresh_token = 3;
+}
+
+message UpdateUserRequest {
+  string id           = 1;
+  optional string email       = 2;
+  optional string username    = 3;
+  optional string display_name = 4;
+}
+
+message DeleteUserRequest {
+  string id = 1;
+}
+
+message DeleteUserResponse {}
